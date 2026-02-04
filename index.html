@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII to HEX Converter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #5DADE2;
+            --background-light: #F8F9FA;
+            --text-dark: #2C3E50;
+            --border-color: #DEE2E6;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .converter-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px 30px;
+            border: none;
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-weight: 600;
+            font-size: 1.8rem;
+        }
+
+        .card-body {
+            padding: 30px;
+            background-color: #f8f9fa;
+        }
+
+        .conversion-mode {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 25px;
+            background: white;
+            border-radius: 10px;
+            padding: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 12px 30px;
+            border: none;
+            background: transparent;
+            color: #6c757d;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .mode-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .mode-btn.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 2px 5px rgba(74, 144, 226, 0.3);
+        }
+
+        .converter-sections {
+            display: flex;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .converter-column {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .form-control {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            min-height: 400px;
+            resize: vertical;
+            background: #fafafa;
+            font-family: 'Courier New', monospace;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.15);
+            background: white;
+        }
+
+        .form-control::placeholder {
+            color: #adb5bd;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .convert-middle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10px;
+        }
+
+        .btn-convert {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 50px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.3);
+            cursor: pointer;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            min-width: 60px;
+        }
+
+        .btn-convert:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.4);
+        }
+
+        .btn-convert i {
+            display: block;
+            margin: 10px 0;
+            font-size: 1.5rem;
+        }
+
+        .btn-action {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            background: var(--primary-color);
+            color: white;
+            transition: all 0.3s ease;
+            margin: 0 5px;
+            font-weight: 500;
+        }
+
+        .btn-action:hover {
+            background: var(--secondary-color);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(74, 144, 226, 0.3);
+        }
+
+        .btn-action i {
+            margin-right: 5px;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 15px;
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .conversion-mode {
+                flex-direction: row;
+            }
+
+            .mode-btn {
+                font-size: 0.9rem;
+                padding: 10px 20px;
+            }
+
+            .converter-sections {
+                flex-direction: column;
+            }
+
+            .convert-middle {
+                padding: 15px 0;
+            }
+
+            .btn-convert {
+                writing-mode: horizontal-tb;
+                padding: 15px 40px;
+                width: 100%;
+            }
+
+            .btn-convert i {
+                display: inline;
+                margin: 0 5px 0 0;
+            }
+
+            .action-buttons {
+                justify-content: center;
+            }
+
+            .btn-action {
+                flex: 1;
+            }
+
+            .form-control {
+                min-height: 200px;
+            }
+        }
+
+        .alert {
+            border-radius: 10px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="converter-container">
+        <div class="card">
+            <div class="card-header text-center">
+                <h2><i class="bi bi-arrow-left-right"></i> ASCII ⇄ HEX Converter</h2>
+            </div>
+            <div class="card-body">
+                <!-- Conversion Mode Selection -->
+                <div class="conversion-mode">
+                    <button class="mode-btn active" id="asciiToHexBtn" onclick="setMode('asciiToHex')">
+                        <i class="bi bi-code-slash"></i> Encoder
+                    </button>
+                    <button class="mode-btn" id="hexToAsciiBtn" onclick="setMode('hexToAscii')">
+                        <i class="bi bi-code"></i> Decoder
+                    </button>
+                </div>
+
+                <!-- Converter Sections -->
+                <div class="converter-sections">
+                    <!-- Input Section -->
+                    <div class="converter-column">
+                        <label for="inputText" class="form-label" id="inputLabel">
+                            <i class="bi bi-pencil-square"></i> Enter text or Base64-decoded data
+                        </label>
+                        <textarea 
+                            class="form-control" 
+                            id="inputText" 
+                            placeholder="Type your ASCII text here..."
+                        ></textarea>
+                        <div class="action-buttons">
+                            <button class="btn btn-action" onclick="clearInput()">
+                                <i class="bi bi-x-circle"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Convert Button (Middle) -->
+                    <div class="convert-middle">
+                        <button class="btn btn-convert" onclick="convert()" title="Convert">
+                            <i class="bi bi-arrow-right"></i>
+                            <span style="margin: 10px 0;">CONVERT</span>
+                        </button>
+                    </div>
+
+                    <!-- Output Section -->
+                    <div class="converter-column">
+                        <label for="outputText" class="form-label" id="outputLabel">
+                            <i class="bi bi-code-square"></i> Encoded code will appear here
+                        </label>
+                        <textarea 
+                            class="form-control" 
+                            id="outputText" 
+                            placeholder="Converted output will appear here..."
+                            readonly
+                        ></textarea>
+                        <div class="action-buttons">
+                            <button class="btn btn-action" onclick="copyOutput()">
+                                <i class="bi bi-clipboard"></i> Copy
+                            </button>
+                            <button class="btn btn-action" onclick="clearOutput()">
+                                <i class="bi bi-x-circle"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alert for notifications -->
+                <div id="alertBox" style="display: none; margin-top: 20px;"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-4" style="color: white;">
+            <p>Convert between ASCII and HEX formats instantly</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentMode = 'asciiToHex';
+
+        function setMode(mode) {
+            currentMode = mode;
+            
+            // Update button states
+            document.getElementById('asciiToHexBtn').classList.remove('active');
+            document.getElementById('hexToAsciiBtn').classList.remove('active');
+            
+            if (mode === 'asciiToHex') {
+                document.getElementById('asciiToHexBtn').classList.add('active');
+                document.getElementById('inputLabel').innerHTML = '<i class="bi bi-pencil-square"></i> Enter text or Base64-decoded data';
+                document.getElementById('outputLabel').innerHTML = '<i class="bi bi-code-square"></i> Encoded code will appear here';
+                document.getElementById('inputText').placeholder = 'Type your ASCII text here...';
+                document.getElementById('outputText').placeholder = 'HEX output will appear here...';
+            } else {
+                document.getElementById('hexToAsciiBtn').classList.add('active');
+                document.getElementById('inputLabel').innerHTML = '<i class="bi bi-code-square"></i> Enter HEX code';
+                document.getElementById('outputLabel').innerHTML = '<i class="bi bi-pencil-square"></i> Decoded text will appear here';
+                document.getElementById('inputText').placeholder = 'Type your HEX code here (e.g., 48656C6C6F)...';
+                document.getElementById('outputText').placeholder = 'ASCII output will appear here...';
+            }
+            
+            // Clear fields when switching modes
+            clearAll();
+        }
+
+        function convert() {
+            const input = document.getElementById('inputText').value;
+            const output = document.getElementById('outputText');
+            
+            if (!input.trim()) {
+                showAlert('Please enter some text to convert!', 'warning');
+                return;
+            }
+
+            try {
+                if (currentMode === 'asciiToHex') {
+                    // ASCII to HEX conversion
+                    let hexOutput = '';
+                    for (let i = 0; i < input.length; i++) {
+                        const hex = input.charCodeAt(i).toString(16).toUpperCase();
+                        hexOutput += hex.padStart(2, '0');
+                    }
+                    output.value = hexOutput;
+                    showAlert('Conversion successful!', 'success');
+                } else {
+                    // HEX to ASCII conversion
+                    const cleanHex = input.replace(/\s+/g, '');
+                    
+                    if (!/^[0-9A-Fa-f]*$/.test(cleanHex)) {
+                        showAlert('Invalid HEX input! Please use only 0-9 and A-F characters.', 'danger');
+                        return;
+                    }
+                    
+                    if (cleanHex.length % 2 !== 0) {
+                        showAlert('Invalid HEX length! HEX string must have an even number of characters.', 'danger');
+                        return;
+                    }
+                    
+                    let asciiOutput = '';
+                    for (let i = 0; i < cleanHex.length; i += 2) {
+                        const hexPair = cleanHex.substr(i, 2);
+                        const charCode = parseInt(hexPair, 16);
+                        asciiOutput += String.fromCharCode(charCode);
+                    }
+                    output.value = asciiOutput;
+                    showAlert('Conversion successful!', 'success');
+                }
+            } catch (error) {
+                showAlert('Error during conversion. Please check your input.', 'danger');
+            }
+        }
+
+        function copyOutput() {
+            const output = document.getElementById('outputText');
+            if (!output.value) {
+                showAlert('Nothing to copy! Please convert some text first.', 'warning');
+                return;
+            }
+            
+            output.select();
+            document.execCommand('copy');
+            showAlert('Copied to clipboard!', 'success');
+        }
+
+        function clearInput() {
+            document.getElementById('inputText').value = '';
+            hideAlert();
+        }
+
+        function clearOutput() {
+            document.getElementById('outputText').value = '';
+            hideAlert();
+        }
+
+        function clearAll() {
+            document.getElementById('inputText').value = '';
+            document.getElementById('outputText').value = '';
+            hideAlert();
+        }
+
+        function showAlert(message, type) {
+            const alertBox = document.getElementById('alertBox');
+            alertBox.className = `alert alert-${type}`;
+            alertBox.innerHTML = `<i class="bi bi-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : 'x-circle'}"></i> ${message}`;
+            alertBox.style.display = 'block';
+            
+            setTimeout(() => {
+                hideAlert();
+            }, 3000);
+        }
+
+        function hideAlert() {
+            const alertBox = document.getElementById('alertBox');
+            alertBox.style.display = 'none';
+        }
+
+        // Allow Enter key to trigger conversion
+        document.getElementById('inputText').addEventListener('keypress', function(event) {
+            if (event.ctrlKey && event.key === 'Enter') {
+                convert();
+            }
+        });
+    </script>
+</body>
+</html>
